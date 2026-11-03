@@ -1,15 +1,21 @@
 //use std::char::Upper;
 
+//Importe la bibliothèque pour 
+use std::thread;
+use std::time::Duration;
+
+
 fn main() {
     
-    let my_world:Vec<Vec<u8>> = vec![
-                    vec![1, 1, 1, 1, 1, 1, 1],
-                    vec![1, 0, 0, 0, 0, 0, 1],
-                    vec![1, 0, 1, 0, 0, 0, 1],
-                    vec![1, 0, 1, 0, 0, 0, 1],
-                    vec![1, 1, 1, 1, 1, 0, 1],
-                    vec![1, 0, 1, 0, 0, 0, 1],
-                    vec![1, 1, 1, 1, 1, 1, 1],
+    let mut my_world:Vec<Vec<u8>> = vec![
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 0, 0, 0, 1, 1],
+                    vec![1, 1, 0, 0, 0, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
                     ];
     let n:i32 = (my_world[0].len() - 1) as i32;
     let temps:u32 = 10;
@@ -19,9 +25,17 @@ fn main() {
 
     while compteur <= temps {
 
-        affiche(my_world.clone());
-        let my_world = refresh(&my_world, n);
-        compteur += 1
+        
+        println!("t = {compteur}");
+        
+        affiche(&my_world);
+        
+        my_world = refresh(&my_world, n);
+
+        compteur += 1;
+        
+        thread::sleep(Duration::from_millis(400));
+        print!("\x1B[2J");
 
     }
     
@@ -70,10 +84,11 @@ fn refresh(my_world: &Vec<Vec<u8>>, n:i32) -> Vec<Vec<u8>> {
         }
     }
 
-    my_world_next
+    return my_world_next
 }
 
-fn affiche(grille: Vec<Vec<u8>>) {
+fn affiche(grille: &Vec<Vec<u8>>) {
+    
     for ligne in grille {
         for case in ligne {
             print!(" {case} ")
