@@ -5,6 +5,7 @@ use std::thread;
 use std::time::Duration;
 
 
+
 fn main() {
     
     let mut my_world:Vec<Vec<u8>> = vec![
@@ -34,8 +35,8 @@ fn main() {
 
         compteur += 1;
         
-        thread::sleep(Duration::from_millis(400));
-        print!("\x1B[2J");
+        thread::sleep(Duration::from_millis(400)); //Attendre 400ms, cf. Github
+        print!("\x1B[2J"); //Effacer la page, cf. Github
 
     }
     
@@ -97,4 +98,33 @@ fn affiche(grille: &Vec<Vec<u8>>) {
     }
 
     println!("");
+}
+
+fn _banque_structure(nom:String)-> Vec<Vec<u8>> {
+    let blank = vec![
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    ];
+
+    let blinker = vec![
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 0, 0, 0, 1, 1],
+                    vec![1, 1, 0, 0, 0, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1, 1],
+                    ];
+    if nom == "blinker" {
+        return blinker
+    } else {
+        return blank
+    }
 }
