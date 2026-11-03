@@ -2,19 +2,32 @@
 
 fn main() {
     
-    let my_world = vec![
-                    vec!["#", "#", "#", "#", "#"],
-                    vec!["#", "o", "o", "o", "#"],
-                    vec!["#", "o", "#", "o", "#"],
-                    vec!["#", "o", "#", "o", "#"],
-                    vec!["#", "#", "#", "#", "#"],
+    let my_world:Vec<Vec<u8>> = vec![
+                    vec![1, 1, 1, 1, 1, 1, 1],
+                    vec![1, 0, 0, 0, 0, 0, 1],
+                    vec![1, 0, 1, 0, 0, 0, 1],
+                    vec![1, 0, 1, 0, 0, 0, 1],
+                    vec![1, 1, 1, 1, 1, 0, 1],
+                    vec![1, 0, 1, 0, 0, 0, 1],
+                    vec![1, 1, 1, 1, 1, 1, 1],
                     ];
-    
+    let n:i32 = (my_world[0].len() - 1) as i32;
+    let temps:u32 = 10;
+    let mut compteur:u32 = 0;
 
     //Mise à jour du visuel : affichage de la grille
-    affiche(my_world.clone());
 
-    let n:i32 = (my_world[0].len() - 1) as i32;
+    while compteur <= temps {
+
+        affiche(my_world.clone());
+        let my_world = refresh(&my_world, n);
+        compteur += 1
+
+    }
+    
+}
+
+fn refresh(my_world: &Vec<Vec<u8>>, n:i32) -> Vec<Vec<u8>> {
 
     //Crée une copie de l'instant t, à modifier pour devenir l'instant t+dt
     let mut my_world_next = my_world.clone();
@@ -34,38 +47,39 @@ fn main() {
             let mut compte_voisins_ij = 0;
 
             for voisin in voisins {
-                if my_world[voisin.0 as usize][voisin.1 as usize] == "o" {
+                if my_world[voisin.0 as usize][voisin.1 as usize] == 0 {
                     compte_voisins_ij = compte_voisins_ij + 1
                 }
             }
             //compte_voisin_ij est le nombre de voisins de la cellule (i, j)
-            //println!("{}", compte_voisins_ij) //TEST
 
             //Cellule (i, j)
             let cellule_ij = my_world[i as usize][j as usize];
 
-            if cellule_ij == "#" {//Si la cellule est morte
+            if cellule_ij == 1 {//Si la cellule est morte
                 if compte_voisins_ij == 3 { //Et qu'elle a 3 voisins : elle vit
-                    my_world_next[i as usize][j as usize] = "o";
+                    my_world_next[i as usize][j as usize] = 0;
                 }
-            } else if cellule_ij == "o" {//Si la cellule est vivante
+            } else if cellule_ij == 0 {//Si la cellule est vivante
                 if !(compte_voisins_ij == 2 || compte_voisins_ij == 3) { //et qu'elle n'a pas 2 ou 3 voisins, elle meurt
-                    my_world_next[i as usize][j as usize] = "#";
+                    my_world_next[i as usize][j as usize] = 1;
                 }
             //En cas d'anomalie : la cellule est morte par défaut.
-            } else {my_world_next[i as usize][j as usize] = "#";}
+            } else {my_world_next[i as usize][j as usize] = 1;}
 
         }
     }
 
-
+    my_world_next
 }
 
-fn affiche(grille: Vec<Vec<&str>>) {
+fn affiche(grille: Vec<Vec<u8>>) {
     for ligne in grille {
         for case in ligne {
             print!(" {case} ")
         }
         println!("")
     }
+
+    println!("");
 }
