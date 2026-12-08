@@ -1,0 +1,5 @@
+--- 08 - 12 - 2026 ---
+
+- Création des modules mod_maj.rs, mod_affiche.rs --------------------------- OK
+- Essai de création d'un module d'affichage graphique au lieu du terminal --- PAS OK
+- Mise en place de la structure world --------------------------------------- OK

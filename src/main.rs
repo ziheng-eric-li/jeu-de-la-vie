@@ -4,9 +4,17 @@
 use std::thread;
 use std::time::Duration;
 
-mod affichage;
+//use minifb::Window;
+//use minifb::WindowOptions;
 
-use affichage::{affiche, refresh, _banque_structure};
+mod mod_maj;
+use mod_maj::{refresh, _banque_structure};
+
+mod mod_affiche;
+use mod_affiche::{affiche};
+
+mod structures;
+use structures::*;
 
 fn main() {
     
@@ -21,20 +29,19 @@ fn main() {
     //                vec![1, 1, 1, 1, 1, 1, 1, 1],
     //                ];
     
-    let mut my_world = _banque_structure("blinker");
+    let mut my_world = init_world(_banque_structure("blinker"));
 
-    let n:i32 = (my_world[0].len() - 1) as i32;
     let temps:u32 = 10;
     let mut compteur:u32 = 0;
 
-    //Mise à jour du visuel : affichage de la grille
+    //Mise à jour du visuel : affichage et animation de la grille
 
     while compteur <= temps {
 
         println!("t = {compteur}"); //Affiche l'instant t
         affiche(&my_world); //Affiche la grille
         
-        my_world = refresh(&my_world, n); //Met à jour la grille
+        my_world = refresh(&my_world); //Met à jour la grille
         compteur += 1; //------------------ Met à jour l'instant
         
         thread::sleep(Duration::from_millis(400)); //Attendre 400ms, cf. Github
