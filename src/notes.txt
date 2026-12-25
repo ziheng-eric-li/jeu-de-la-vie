@@ -3,3 +3,19 @@
 - Création des modules mod_maj.rs, mod_affiche.rs --------------------------- OK
 - Essai de création d'un module d'affichage graphique au lieu du terminal --- PAS OK
 - Mise en place de la structure world --------------------------------------- OK
+
+--- 15 - 05 - 2026 ---
+
+- Création de la structure Super_World -------------------------------------- OK
+    - Une liste de points : la liste des vivants
+- Réalisation de la fonction d'affichage super_affiche ---------------------- PAS OK
+    - Affichage par impression dans le terminal (▓▓ ░░)
+    - Solution temporaire (?) en attendant de maîtriser l'affichage graphique
+
+
+--- 25 - 05 - 2026 ---
+
+- Joyeux Noël !
+- Réalisation de la fonction d'affichage super_affiche ---------------------- OK
+    - Débug
+- Réalisation de la foncion de mise à jour super_refresh -------------------- OK
